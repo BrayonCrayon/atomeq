@@ -529,26 +529,10 @@ describe("ReactantLewisStructure", function () {
 
     describe("NaNO3", function () {
        test("Sodium Nitrate", function () {
-           $sodium = new BondedElement('Na');
-           $nitrogen = new BondedElement('N');
-           $oxygens = collect([
-               new BondedElement('O', 2),
-               new BondedElement('O', 3),
-               new BondedElement('O', 3),
-           ]);
-           $bonds = collect([
-               new Bond($oxygens[0], $nitrogen, 2),
-               new Bond($oxygens[1], $nitrogen, 1),
-               new Bond($oxygens[2], $nitrogen, 1),
-           ]);
            $target = new Reactant('NaNO<sub>3</sub>');
 
-           $target->lewisStructure();
+           expect(fn() => $target->lewisStructure())->toThrow(Exception::class);
 
-           $result = $target->calculatedStructures->first();
-           expect($result->bonds->count())->toEqual(3)
-               ->and($result->formalChargeScore)->toEqual(0)
-               ->and($result->bonds->toArray())->toEqual($bonds->toArray());
        });
     });
     /**

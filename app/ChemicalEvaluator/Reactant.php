@@ -7,6 +7,7 @@ use App\Models\Element;
 use App\Models\MonatomicCation;
 use App\Models\PolyatomicIon;
 use DeepCopy\DeepCopy;
+use http\Exception;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Str;
 use InvalidArgumentException;
@@ -49,6 +50,8 @@ class Reactant extends Operand
 
     /** @var Collection<string, LewisService>  */
     public Collection $calculatedStructures;
+
+    public bool $hasIonicBond = false;
 
     // Global regex used to identify an individual substance.
     //
@@ -134,8 +137,14 @@ class Reactant extends Operand
         $hasPolyatomicCation = $polyatomicPattern !== '' && preg_match($polyatomicCationPattern, $substancesStr);
 
         //TODO: We need to separate Ionic compounds from each other. EX: NaNO3, Na is Ionic and is not covalently bonded to anything but statically bonded to the oxygens
+        /**
+         * NaNO3 -> Substance[0]
+         * Na -> substance[0] ionic bonding
+         * NO3 -> substance[1] covalent bonding
+         */
         if ($hasCationBeforePolyatomic)
         {
+            $this->hasIonicBond = true;
             $this->substances->push(new Substance($substancesStr, true));
             return;
         }
@@ -311,6 +320,11 @@ class Reactant extends Operand
     // TODO: Figure out where to call him and order the formal charges
     public function lewisStructure(): Collection
     {
+        if ($this->isIonic())
+        {
+            throw new \Exception;
+        }
+
         $service = new LewisService();
 
         // Step 2
@@ -371,5 +385,10 @@ class Reactant extends Operand
         $this->calculatedStructures[$service->centralAtom->element] = $service;
 
         return $this->lewisStructure();
+    }
+
+    private function isIonic(): bool
+    {
+        return $this->hasIonicBond && ! Str::startsWith($this->substances->first()->element, "H");
     }
 }
