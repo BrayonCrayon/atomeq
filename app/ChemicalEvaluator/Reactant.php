@@ -3,6 +3,7 @@
 namespace App\ChemicalEvaluator;
 
 use App\ChemicalEvaluator\General\Operand;
+use App\Exceptions\NotImplementedException;
 use App\Models\Element;
 use App\Models\MonatomicCation;
 use App\Models\PolyatomicIon;
@@ -322,7 +323,7 @@ class Reactant extends Operand
     {
         if ($this->isIonic())
         {
-            throw new \Exception;
+            throw new NotImplementedException;
         }
 
         $service = new LewisService();

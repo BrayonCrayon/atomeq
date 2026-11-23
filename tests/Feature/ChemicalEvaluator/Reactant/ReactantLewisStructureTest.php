@@ -3,6 +3,7 @@
 use App\ChemicalEvaluator\Bond;
 use App\ChemicalEvaluator\BondedElement;
 use App\ChemicalEvaluator\Reactant;
+use App\Exceptions\NotImplementedException;
 
 describe("ReactantLewisStructure", function () {
 
@@ -531,7 +532,7 @@ describe("ReactantLewisStructure", function () {
        test("Sodium Nitrate", function () {
            $target = new Reactant('NaNO<sub>3</sub>');
 
-           expect(fn() => $target->lewisStructure())->toThrow(Exception::class);
+           expect(fn() => $target->lewisStructure())->toThrow(NotImplementedException::class);
 
        });
     });
