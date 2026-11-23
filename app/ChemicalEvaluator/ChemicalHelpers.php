@@ -14,11 +14,11 @@ trait ChemicalHelpers {
 
     const array FUNCTIONAL_CONNECTIVITY = [
         'H' => [
+            'O'  => 'strongly-preferred',
             'F'  => 'preferred',
             'Cl' => 'preferred',
             'Br' => 'preferred',
             'I'  => 'preferred',
-            'O'  => 'preferred',
             'N'  => 'preferred',
             'C'  => 'preferred',
             'S'  => 'possible',
@@ -53,7 +53,7 @@ trait ChemicalHelpers {
         ],
 
         'O' => [
-            'H'  => 'preferred',
+            'H'  => 'strongly-preferred',
             'C'  => 'preferred',
             'N'  => 'preferred',
             'P'  => 'preferred',

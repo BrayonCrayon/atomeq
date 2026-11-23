@@ -24,7 +24,7 @@ class LewisService
     const array INVAILD_CENTRAL_ATOMS = ['H', 'F', 'Cl', 'Br', 'I'];
     const array TERMINAL_ATOMS = ['H', 'F', 'Cl', 'Br', 'I'];
     const array EXPANDED_OCTET_ATOMS = ['Si', 'P', 'S', 'Cl', 'As', 'Se', 'Br', 'I', 'Xe'];
-    const array CONNECTIVITY_SCORES = ['preferred' => 2, 'possible' => 1];
+    const array CONNECTIVITY_SCORES = ['strongly-preferred' => 3, 'preferred' => 2, 'possible' => 1];
 
     public function __construct()
     {
@@ -92,18 +92,31 @@ class LewisService
             ]);
 
         foreach ($unplaced as $index => $bondedElement) {
-            $hostIndex = collect($placed)
-                ->filter(fn(array $host) => $host['openSlots'] > 0)
-                ->map(function (array $host, int $i) use ($bondedElement) {
+            $openSlots = collect($placed)->filter(fn(array $host) => $host['openSlots'] > 0);
+
+            $rescore = $openSlots->map(function (array $host, int $i) use ($bondedElement) {
                     return [
                         ...$host,
                         'score' => $this->connectivityScore($bondedElement->element, $this->bondedElements[$i]->element)
                     ];
-                })
-                ->filter(fn(array $host) => $host['score'] > 0)
-                ->sortBy([['score', 'desc'], ['depth', 'asc'], ['openSlots', 'desc']])
-                ->keys()
-                ->first();
+                });
+
+            $sortedScore = $rescore->filter(fn(array $host) => $host['score'] > 0)
+                ->sortBy([['score', 'desc'], ['depth', 'asc'], ['openSlots', 'desc']]);
+
+            $hostIndex = $sortedScore->keys()->first();
+//            $hostIndex = collect($placed)
+//                ->filter(fn(array $host) => $host['openSlots'] > 0)
+//                ->map(function (array $host, int $i) use ($bondedElement) {
+//                    return [
+//                        ...$host,
+//                        'score' => $this->connectivityScore($bondedElement->element, $this->bondedElements[$i]->element)
+//                    ];
+//                })
+//                ->filter(fn(array $host) => $host['score'] > 0)
+//                ->sortBy([['score', 'desc'], ['depth', 'asc'], ['openSlots', 'desc']])
+//                ->keys()
+//                ->first();
 
             if ($hostIndex === null) {
                 $this->connectivity = collect();
