@@ -185,6 +185,7 @@ class Reactant extends Operand
             ->get();
 
         $includesMetals = $elements->filter(fn ($el) => $el->metal)->count() > 0;
+        $this->lewisStructure();
 
         $this->calculateCharges($nonPolySubstances, $elements, $includesMetals);
 
@@ -277,7 +278,14 @@ class Reactant extends Operand
 
     private function oxidationLookup(string $symbol): int
     {
-        return self::oxidationStates[$symbol][0];
+        $matchy = $this->calculatedStructures->first();
+        // os = valence electrons - (lone pairs * 2) - bonded pairs
+        /** @var BondedElement $bondedElement */
+        $bondedElement = $matchy->bondedElements->first(fn(BondedElement $element) => $element->element === $symbol);
+        $valence = Element::query()->where('symbol', $symbol)->first()->valence;
+
+        return $valence - $bondedElement->loneElectrons - $bondedElement->bondedPairs;
+//        return self::oxidationStates[$symbol][0];
     }
 
     /**
