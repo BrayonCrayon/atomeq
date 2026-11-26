@@ -567,6 +567,54 @@ describe("ReactantLewisStructure", function () {
         });
     });
 
+    describe("CO2", function () {
+        test("Carbon Dioxide", function () {
+            $carbon = new BondedElement('C');
+            $oxygens = collect([
+                new BondedElement('O', 2),
+                new BondedElement('O', 2),
+            ]);
+            $bonds = collect([
+                new Bond($oxygens[0], $carbon, 2),
+                new Bond($oxygens[1], $carbon, 2),
+            ]);
+
+            $target = new Reactant('CO<sub>2</sub>');
+
+            $target->lewisStructure();
+
+            $result = $target->calculatedStructures->first();
+            expect($result->bonds->count())->toEqual(2)
+                ->and($result->formalChargeScore)->toEqual(0)
+                ->and($result->bonds->sortBy([['level','asc']])->values()->toArray())->toEqual($bonds->sortBy([['level','asc']])->values()->toArray());
+        });
+    });
+
+    describe("SO2", function () {
+        test("Sulfur Dioxide", function () {
+
+            $sulfur = new BondedElement('S', 1);
+
+            $oxygens = collect([
+                new BondedElement('O', 2),
+                new BondedElement('O', 2),
+            ]);
+            $bonds = collect([
+                new Bond($oxygens[0], $sulfur, 2),
+                new Bond($oxygens[1], $sulfur, 2),
+            ]);
+
+            $target = new Reactant('SO<sub>2</sub>');
+
+            $target->lewisStructure();
+
+            $result = $target->calculatedStructures->first();
+            expect($result->bonds->count())->toEqual(2)
+                ->and($result->formalChargeScore)->toEqual(0)
+                ->and($result->bonds->sortBy([['level','asc']])->values()->toArray())->toEqual($bonds->sortBy([['level','asc']])->values()->toArray());
+        });
+    });
+
     /**
      * TODO: Test Cases Below:
      *  Polyatomic Ion:
@@ -575,10 +623,6 @@ describe("ReactantLewisStructure", function () {
      *      - NH4NO3
      *      - (NH4)2SO4
      *      - Al2(SO4)3
-     *
-     *  Non-Polyatomic Ion:
-     *      - CO2
-     *      - SO2
      */
 
 });
