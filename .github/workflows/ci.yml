@@ -35,12 +35,12 @@ jobs:
         run: composer install -q --no-ansi --no-interaction --no-scripts --no-progress --prefer-dist
       - name: Directory Permissions
         run: chmod -R 777 storage bootstrap/cache
+      - name: Copy Periodic Table CSV
+        run: cp ./storage/Periodic_Table_of_Elements.csv ./storage/app/private
       - name: Run Migrations
         run: php artisan migrate --env=testing
       - name: Generate key
         run: php artisan key:generate
-      - name: Copy Periodic Table CSV
-        run: cp ./storage/Periodic_Table_of_Elements.csv ./storage/app/private
       - name: Execute tests (Unit and Feature tests) via Pest
         run: php artisan test
       - name: Spin down container
