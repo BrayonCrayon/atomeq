@@ -1,8 +1,8 @@
 <?php
 
-namespace App\ChemicalEvaluator;
+namespace App\ChemicalEvaluator\FormulaEvaluation;
 
-use App\Models\Element;
+use App\ChemicalEvaluator\Helpers\ChemicalHelpers;
 use App\Models\PolyatomicIon;
 use App\Models\Valency;
 use Illuminate\Support\Collection;

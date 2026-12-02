@@ -1,6 +1,6 @@
 <?php
 
-use App\ChemicalEvaluator\Lexer;
+use App\ChemicalEvaluator\FormulaEvaluation\Lexer;
 use Illuminate\Support\Collection;
 
 test('will tokenize element', function ($formula, $expectCount, $expectedTokens) {

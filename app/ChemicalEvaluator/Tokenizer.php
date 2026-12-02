@@ -2,9 +2,12 @@
 
 namespace App\ChemicalEvaluator;
 
-use App\ChemicalEvaluator\General\Operand;
-use App\ChemicalEvaluator\General\Operator;
-use App\ChemicalEvaluator\General\Token;
+use App\ChemicalEvaluator\Operands\Operand;
+use App\ChemicalEvaluator\Operands\Reactant;
+use App\ChemicalEvaluator\Operators\AdditionOperator;
+use App\ChemicalEvaluator\Operators\Operator;
+use App\ChemicalEvaluator\Operators\ReactionOperator;
+use App\ChemicalEvaluator\Operators\Token;
 use InvalidArgumentException;
 use SplStack;
 

@@ -1,6 +1,6 @@
 <?php
 
-namespace App\ChemicalEvaluator;
+namespace App\ChemicalEvaluator\FormulaEvaluation;
 
 use Illuminate\Support\Collection;
 

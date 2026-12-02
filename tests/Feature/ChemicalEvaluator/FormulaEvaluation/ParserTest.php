@@ -1,0 +1,16 @@
+<?php
+
+use App\ChemicalEvaluator\FormulaEvaluation\Lexer;
+use App\ChemicalEvaluator\FormulaEvaluation\Parser;
+
+test('will throw an error when an empty list is passed into the parser', function () {
+    expect(fn() => Parser::from(collect()))->toThrow(InvalidArgumentException::class);
+});
+
+test('will parse an element with a coefficient', function () {
+    $tokens = Lexer::tokenize("2H");
+
+    $result = Parser::from($tokens);
+
+
+});

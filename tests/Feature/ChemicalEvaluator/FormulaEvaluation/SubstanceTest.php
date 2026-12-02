@@ -1,7 +1,6 @@
 <?php
 
-use App\ChemicalEvaluator\Substance;
-use App\Models\Element;
+use App\ChemicalEvaluator\FormulaEvaluation\Substance;
 use App\Models\PolyatomicIon;
 
 describe('Substance', function () {

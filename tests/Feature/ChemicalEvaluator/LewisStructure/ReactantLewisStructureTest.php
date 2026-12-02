@@ -1,8 +1,8 @@
 <?php
 
-use App\ChemicalEvaluator\Bond;
-use App\ChemicalEvaluator\BondedElement;
-use App\ChemicalEvaluator\Reactant;
+use App\ChemicalEvaluator\LewisStructure\Bond;
+use App\ChemicalEvaluator\LewisStructure\BondedElement;
+use App\ChemicalEvaluator\Operands\Reactant;
 use App\Exceptions\NotImplementedException;
 
 describe("ReactantLewisStructure", function () {

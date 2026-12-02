@@ -1,7 +1,7 @@
 <?php
 
 
-namespace App\ChemicalEvaluator;
+namespace App\ChemicalEvaluator\Helpers;
 
 use App\Models\Element;
 use App\Models\Valency;

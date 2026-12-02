@@ -2,8 +2,8 @@
 
 namespace Tests\Feature\ChemicalEvaluator;
 
-use App\ChemicalEvaluator\AdditionOperator;
-use App\ChemicalEvaluator\Reactant;
+use App\ChemicalEvaluator\Operands\Reactant;
+use App\ChemicalEvaluator\Operators\AdditionOperator;
 use Cache;
 
 test('will correctly assign atoms based on their valency', function () {

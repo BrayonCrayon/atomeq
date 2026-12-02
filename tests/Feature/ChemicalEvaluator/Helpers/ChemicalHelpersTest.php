@@ -1,9 +1,7 @@
 <?php
 
-use App\ChemicalEvaluator\ChemicalHelpers;
-use App\ChemicalEvaluator\Substance;
+use App\ChemicalEvaluator\Helpers\ChemicalHelpers;
 use App\Models\Element;
-use App\Models\Valency;
 
 uses(ChemicalHelpers::class);
 

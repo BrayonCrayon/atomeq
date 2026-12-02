@@ -1,8 +1,6 @@
 <?php
 
-namespace App\ChemicalEvaluator;
-
-use App\ChemicalEvaluator\General\Operand;
+namespace App\ChemicalEvaluator\Operands;
 
 class NoReactionOperand extends Operand
 {
