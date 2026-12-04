@@ -41,7 +41,7 @@ class Parser
                 $numberValue = Str::replace(['<sup>', '</sup>'], '', $value);
 
                 $numberValue = $numberValue === '-' ? -1 : $numberValue;
-                $numberValue = $numberValue === '+' ? 1 : $numberValue;
+                $numberValue = $numberValue === '' ? 1 : $numberValue;
 
                 $currentElement->charge = $numberValue;
                 return;
