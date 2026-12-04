@@ -30,16 +30,20 @@ class Parser
                 return;
             }
 
-            if(Str::contains($value, '<sup>')) {
-                $numberValue = Str::replace(['<sup>', '</sup>'], '', $value);
-
-                $currentElement->charge = $numberValue;
-                return;
-            }
 
             if(Str::contains($value, '<sub>')) {
                 $numberValue = Str::replace(['<sub>', '</sub>'], '', $value);
                 $currentElement->atom = $numberValue;
+                return;
+            }
+
+            if(Str::contains($value, '<sup>')) {
+                $numberValue = Str::replace(['<sup>', '</sup>'], '', $value);
+
+                $numberValue = $numberValue === '-' ? -1 : $numberValue;
+                $numberValue = $numberValue === '+' ? 1 : $numberValue;
+
+                $currentElement->charge = $numberValue;
                 return;
             }
 

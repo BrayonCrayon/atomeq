@@ -56,3 +56,15 @@ test('will parse a single element with more than one atom', function () {
         ->and($result->first()->charge)->toBe(0)
         ->and($result->first()->atom)->toBe(2);
 });
+
+test('will parse a single element with a charge', function () {
+    $tokens = Lexer::tokenize("O<sup>-</sup>");
+
+    $result = Parser::from($tokens);
+
+    expect($result->count())->toBe(1)
+        ->and($result->first()->symbol)->toBe('O')
+        ->and($result->first()->coefficient)->toBe(1)
+        ->and($result->first()->charge)->toBe(-1)
+        ->and($result->first()->atom)->toBe(1);
+});
