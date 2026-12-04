@@ -5,9 +5,9 @@ namespace App\ChemicalEvaluator\FormulaEvaluation;
 class Element
 {
 
-    public ?int $atom = null;
+    public int $atom = 1;
     public int $coefficient = 1;
-    public ?float $charge = null;
+    public float $charge = 0;
 
     /**
      * Create a new class instance.

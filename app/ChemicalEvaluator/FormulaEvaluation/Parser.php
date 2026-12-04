@@ -29,7 +29,7 @@ class Parser
             }
 
             $currentElement = new Element($value);
-            $currentElement->coefficient = $currentCoefficient;
+            $currentElement->coefficient = $currentCoefficient ?? 1;
 
             // Otherwise we check to see if its an actual element. if so we create one
 
