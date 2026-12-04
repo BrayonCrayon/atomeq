@@ -30,3 +30,17 @@ test('will parse multiple elements', function () {
         ->and($result->last()->coefficient)->toBe(1)
         ->and($result->last()->atom)->toBe(1);
 });
+
+test('will parse multiple elements with a coefficient', function () {
+    $tokens = Lexer::tokenize("2CO");
+
+    $result = Parser::from($tokens);
+
+    expect($result->count())->toBe(2)
+        ->and($result->first()->symbol)->toBe('C')
+        ->and($result->first()->coefficient)->toBe(2)
+        ->and($result->first()->atom)->toBe(1)
+        ->and($result->last()->symbol)->toBe('O')
+        ->and($result->last()->coefficient)->toBe(1)
+        ->and($result->last()->atom)->toBe(1);
+});
