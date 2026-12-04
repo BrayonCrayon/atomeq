@@ -21,6 +21,8 @@ class Parser
         $currentElement = null;
         $currentCoefficient = null;
 
+        $allElements = \App\Models\Element::query()->select('symbol')->get();
+
         $tokens->each(function (string $value, int $key) use (&$currentCoefficient, &$currentElement, $parsedTokens) {
 
             if($key === 0 && is_numeric($value)) {
@@ -28,15 +30,25 @@ class Parser
                 return;
             }
 
+            if(Str::contains($value, '<sup>')) {
+                $numberValue = Str::replace(['<sup>', '</sup>'], '', $value);
+
+                $currentElement->charge = $numberValue;
+                return;
+            }
+
+            if(Str::contains($value, '<sub>')) {
+                $numberValue = Str::replace(['<sub>', '</sub>'], '', $value);
+                $currentElement->atom = $numberValue;
+                return;
+            }
+
             $currentElement = new Element($value);
             $currentElement->coefficient = $currentCoefficient ?? 1;
-            $currentCoefficient = null;
 
-            // Otherwise we check to see if its an actual element. if so we create one
-
-            // otherwise its a subscript, superscript, or brackets
-
+            // Only push when the $value is equal to the $currentElement->symbol ( maybe )
             $parsedTokens->push($currentElement);
+            $currentCoefficient = null;
         });
 
         return $parsedTokens;

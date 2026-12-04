@@ -7,7 +7,7 @@ class Element
 
     public int $atom = 1;
     public int $coefficient = 1;
-    public float $charge = 0;
+    public int $charge = 0;
 
     /**
      * Create a new class instance.
