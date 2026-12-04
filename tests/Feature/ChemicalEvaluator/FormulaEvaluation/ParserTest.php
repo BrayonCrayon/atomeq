@@ -12,5 +12,7 @@ test('will parse an element with a coefficient', function () {
 
     $result = Parser::from($tokens);
 
-
+    expect($result->count())->toBe(1)
+        ->and($result->first()->symbol)->toBe('H')
+        ->and($result->first()->coefficient)->toBe(2);
 });
