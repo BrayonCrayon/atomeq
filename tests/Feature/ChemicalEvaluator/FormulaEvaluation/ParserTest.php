@@ -100,3 +100,16 @@ test('will parse multiple elements with a coefficient, multiple atoms and a +2 c
         ->and($result->last()->charge)->toBe(2)
         ->and($result->last()->atom)->toBe(4);
 });
+
+test('will parse brackets and identify when an element is multiplied', function() {
+    $tokens = Lexer::tokenize("(O<sub>2</sub>)<sub>4</sub>");
+
+    $result = Parser::from($tokens);
+
+    expect($result->count())->toBe(1)
+        ->and($result->first()->symbol)->toBe('O')
+        ->and($result->first()->coefficient)->toBe(1)
+        ->and($result->first()->charge)->toBe(0)
+        ->and($result->first()->atom)->toBe(2)
+        ->and($result->first()->bracketValue)->toBe(4);
+});

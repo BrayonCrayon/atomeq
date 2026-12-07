@@ -20,19 +20,38 @@ class Parser
 
         $currentElement = null;
         $currentCoefficient = null;
+        $bracketedElements = collect();
+        $isBracketOpen = false;
 
         $allElements = \App\Models\Element::query()->select('symbol')->get();
 
-        $tokens->each(function (string $value, int $key) use (&$currentCoefficient, &$currentElement, $parsedTokens) {
+        $tokens->each(function (string $value, int $key) use (&$currentCoefficient, &$currentElement, $parsedTokens, &$bracketedElements, &$isBracketOpen) {
 
             if($key === 0 && is_numeric($value)) {
                 $currentCoefficient = $value;
                 return;
             }
 
+            if($value === '(')
+            {
+                $isBracketOpen = true;
+                return;
+            }
+
+            if($value === ')')
+            {
+                $isBracketOpen = false;
+                return;
+            }
 
             if(Str::contains($value, '<sub>')) {
                 $numberValue = Str::replace(['<sub>', '</sub>'], '', $value);
+
+                if ($bracketedElements->count() > 0 && ! $isBracketOpen) {
+                    $bracketedElements->each(fn(Element $element) => $element->bracketValue = $numberValue);
+                    return;
+                }
+
                 $currentElement->atom = $numberValue;
                 return;
             }
@@ -47,12 +66,21 @@ class Parser
                 return;
             }
 
+            if (!$isBracketOpen) {
+                $bracketedElements = collect();
+            }
+
             $currentElement = new Element($value);
             $currentElement->coefficient = $currentCoefficient ?? 1;
 
             // Only push when the $value is equal to the $currentElement->symbol ( maybe )
             $parsedTokens->push($currentElement);
             $currentCoefficient = null;
+
+            if ($isBracketOpen)
+            {
+                $bracketedElements->push($currentElement);
+            }
         });
 
         return $parsedTokens;
