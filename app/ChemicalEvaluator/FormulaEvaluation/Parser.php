@@ -4,6 +4,7 @@ namespace App\ChemicalEvaluator\FormulaEvaluation;
 
 use Illuminate\Support\Collection;
 use Illuminate\Support\Str;
+use SplStack;
 
 class Parser
 {
@@ -20,10 +21,9 @@ class Parser
 
         $currentElement = null;
         $currentCoefficient = null;
-        $bracketedElements = collect();
-        $isBracketOpen = false;
 
-        $allElements = \App\Models\Element::query()->select('symbol')->get();
+        $bracketedElements = new SplStack();
+        $isBracketOpen = false;
 
         $tokens->each(function (string $value, int $key) use (&$currentCoefficient, &$currentElement, $parsedTokens, &$bracketedElements, &$isBracketOpen) {
 
@@ -34,6 +34,10 @@ class Parser
 
             if($value === '(')
             {
+                $bracketedElements->push([
+                    'status' => 'open',
+                    'elements' => collect()
+                ]);
                 $isBracketOpen = true;
                 return;
             }
@@ -41,6 +45,12 @@ class Parser
             if($value === ')')
             {
                 $isBracketOpen = false;
+                foreach ($bracketedElements as $bracketedElement) {
+                    if ($bracketedElement['status'] === 'open') {
+                        $bracketedElement['status'] = 'closed';
+                        break;
+                    }
+                }
                 return;
             }
 
@@ -48,7 +58,12 @@ class Parser
                 $numberValue = Str::replace(['<sub>', '</sub>'], '', $value);
 
                 if ($bracketedElements->count() > 0 && ! $isBracketOpen) {
-                    $bracketedElements->each(fn(Element $element) => $element->bracketValue = $numberValue);
+                    foreach ($bracketedElements as $bracketedElement) {
+                        if ($bracketedElement['status'] === 'closed') {
+                            $bracketedElement['elements']->each(fn(Element $element) => $element->bracketValue *= $numberValue);
+                        }
+                    }
+                    // TODO: Check if all elements are closed and if they are pop them all off.
                     return;
                 }
 
@@ -79,7 +94,7 @@ class Parser
 
             if ($isBracketOpen)
             {
-                $bracketedElements->push($currentElement);
+                $bracketedElements->top()['elements']->push($currentElement);
             }
         });
 
