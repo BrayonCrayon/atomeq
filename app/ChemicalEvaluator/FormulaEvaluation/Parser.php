@@ -23,9 +23,9 @@ class Parser
         $currentCoefficient = null;
 
         $bracketedElements = new SplStack();
-        $isBracketOpen = false;
+        $openBrackets = 0;
 
-        $tokens->each(function (string $value, int $key) use (&$currentCoefficient, &$currentElement, $parsedTokens, &$bracketedElements, &$isBracketOpen) {
+        $tokens->each(function (string $value, int $key) use ($tokens, $parsedTokens, &$currentCoefficient, &$currentElement, &$bracketedElements, &$openBrackets) {
 
             if($key === 0 && is_numeric($value)) {
                 $currentCoefficient = $value;
@@ -34,22 +34,25 @@ class Parser
 
             if($value === '(')
             {
-                $bracketedElements->push([
+                $bracketedElements->push((object)[
                     'status' => 'open',
                     'elements' => collect()
                 ]);
-                $isBracketOpen = true;
+                $openBrackets += 1;
                 return;
             }
 
             if($value === ')')
             {
-                $isBracketOpen = false;
-                foreach ($bracketedElements as $bracketedElement) {
-                    if ($bracketedElement['status'] === 'open') {
-                        $bracketedElement['status'] = 'closed';
+                $openBrackets -= 1;
+                $bracketedElements->rewind();
+                while($bracketedElements->valid()) {
+                    if($bracketedElements->current()->status === 'open')
+                    {
+                        $bracketedElements->current()->status = 'closed';
                         break;
                     }
+                    $bracketedElements->next();
                 }
                 return;
             }
@@ -57,13 +60,29 @@ class Parser
             if(Str::contains($value, '<sub>')) {
                 $numberValue = Str::replace(['<sub>', '</sub>'], '', $value);
 
-                if ($bracketedElements->count() > 0 && ! $isBracketOpen) {
+                if ($bracketedElements->count() > 0 && $tokens[$key - 1] === ')') {
+
+                    $bracketedElements->rewind();
+                    while($bracketedElements->valid()) {
+                        if($bracketedElements->current()->status == 'closed')
+                        {
+                            $bracketedElements->current()->elements
+                                ->each(fn(Element $element) => $element->bracketValue *= $numberValue);
+                        }
+                        $bracketedElements->next();
+                    }
+
+                    $allBracketsClosed = true;
                     foreach ($bracketedElements as $bracketedElement) {
-                        if ($bracketedElement['status'] === 'closed') {
-                            $bracketedElement['elements']->each(fn(Element $element) => $element->bracketValue *= $numberValue);
+                        if ($bracketedElement->status !== 'closed') {
+                            $allBracketsClosed = false;
                         }
                     }
-                    // TODO: Check if all elements are closed and if they are pop them all off.
+
+                    if ($allBracketsClosed) {
+                        Collection::times($bracketedElements->count(), fn() => $bracketedElements->pop());
+                    }
+
                     return;
                 }
 
@@ -81,7 +100,7 @@ class Parser
                 return;
             }
 
-            if (!$isBracketOpen) {
+            if (!$openBrackets) {
                 $bracketedElements = collect();
             }
 
@@ -92,9 +111,9 @@ class Parser
             $parsedTokens->push($currentElement);
             $currentCoefficient = null;
 
-            if ($isBracketOpen)
+            if ($openBrackets > 0)
             {
-                $bracketedElements->top()['elements']->push($currentElement);
+                $bracketedElements->top()->elements->push($currentElement);
             }
         });
 
