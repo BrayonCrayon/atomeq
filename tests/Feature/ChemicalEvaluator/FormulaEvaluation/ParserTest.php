@@ -135,17 +135,6 @@ test('will parse brackets and identify when multiple elements are multiplied', f
 test('will parse nested brackets and identify when multiple elements are multiplied', function() {
     $tokens = Lexer::tokenize("(Co(NH<sub>3</sub>)<sub>6</sub>)<sub>5</sub>Cl<sub>3</sub>");
 
-    /**
-     * Queue
-     * [
-     *  0 => [Co]
-     *  1 => [N, H]
-     * ]
-     * $list
-     *
-
-     *  $list
-     */
     $result = Parser::from($tokens);
 
     expect($result->count())->toBe(4)
@@ -161,6 +150,34 @@ test('will parse nested brackets and identify when multiple elements are multipl
         ->and($result[1]->bracketValue)->toBe(30)
         ->and($result[2]->symbol)->toBe('H')
         ->and($result[2]->coefficient)->toBe(1)
+        ->and($result[2]->charge)->toBe(0)
+        ->and($result[2]->atom)->toBe(3)
+        ->and($result[2]->bracketValue)->toBe(30)
+        ->and($result[3]->symbol)->toBe('Cl')
+        ->and($result[3]->coefficient)->toBe(1)
+        ->and($result[3]->charge)->toBe(0)
+        ->and($result[3]->atom)->toBe(3)
+        ->and($result[3]->bracketValue)->toBe(1);
+});
+
+test('will parse nested brackets and identify when multiple elements are multiplied with a coefficient', function() {
+    $tokens = Lexer::tokenize("7(Co(NH<sub>3</sub>)<sub>6</sub>)<sub>5</sub>Cl<sub>3</sub>");
+
+    $result = Parser::from($tokens);
+
+    expect($result->count())->toBe(4)
+        ->and($result[0]->symbol)->toBe('Co')
+        ->and($result[0]->coefficient)->toBe(7)
+        ->and($result[0]->charge)->toBe(0)
+        ->and($result[0]->atom)->toBe(1)
+        ->and($result[0]->bracketValue)->toBe(5)
+        ->and($result[1]->symbol)->toBe('N')
+        ->and($result[1]->coefficient)->toBe(7)
+        ->and($result[1]->charge)->toBe(0)
+        ->and($result[1]->atom)->toBe(1)
+        ->and($result[1]->bracketValue)->toBe(30)
+        ->and($result[2]->symbol)->toBe('H')
+        ->and($result[2]->coefficient)->toBe(7)
         ->and($result[2]->charge)->toBe(0)
         ->and($result[2]->atom)->toBe(3)
         ->and($result[2]->bracketValue)->toBe(30)

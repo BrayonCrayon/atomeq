@@ -5,6 +5,7 @@ namespace App\ChemicalEvaluator\FormulaEvaluation;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Str;
 use SplStack;
+use function PHPUnit\Framework\isNull;
 
 class Parser
 {
@@ -53,6 +54,9 @@ class Parser
                         break;
                     }
                     $bracketedElements->next();
+                }
+                if ($openBrackets === 0) {
+                    $currentCoefficient = null;
                 }
                 return;
             }
@@ -109,7 +113,21 @@ class Parser
 
             // Only push when the $value is equal to the $currentElement->symbol ( maybe )
             $parsedTokens->push($currentElement);
-            $currentCoefficient = null;
+
+            if ($openBrackets === 0) {
+                $currentCoefficient = null;
+            }
+
+            /*
+             * $currentElement = new Element($value);
+            $currentElement->coefficient = !isNull($currentCoefficient) && $openBrackets !== 0 ? $currentCoefficient : 1;
+
+            // Only push when the $value is equal to the $currentElement->symbol ( maybe )
+            $parsedTokens->push($currentElement);
+            if ($openBrackets === 0) {
+                $currentCoefficient = null;
+            }
+*/
 
             if ($openBrackets > 0)
             {
