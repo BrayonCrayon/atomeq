@@ -41,7 +41,7 @@ test('will parse multiple elements with a coefficient', function () {
         ->and($result->first()->coefficient)->toBe(2)
         ->and($result->first()->atom)->toBe(1)
         ->and($result->last()->symbol)->toBe('O')
-        ->and($result->last()->coefficient)->toBe(1)
+        ->and($result->last()->coefficient)->toBe(2)
         ->and($result->last()->atom)->toBe(1);
 });
 
@@ -92,11 +92,11 @@ test('will parse multiple elements with a coefficient, multiple atoms and a +2 c
         ->and($result->first()->charge)->toBe(0)
         ->and($result->first()->atom)->toBe(1)
         ->and($result[1]->symbol)->toBe('H')
-        ->and($result[1]->coefficient)->toBe(1)
+        ->and($result[1]->coefficient)->toBe(2)
         ->and($result[1]->charge)->toBe(0)
         ->and($result[1]->atom)->toBe(3)
         ->and($result->last()->symbol)->toBe('P')
-        ->and($result->last()->coefficient)->toBe(1)
+        ->and($result->last()->coefficient)->toBe(2)
         ->and($result->last()->charge)->toBe(2)
         ->and($result->last()->atom)->toBe(4);
 });
@@ -182,7 +182,7 @@ test('will parse nested brackets and identify when multiple elements are multipl
         ->and($result[2]->atom)->toBe(3)
         ->and($result[2]->bracketValue)->toBe(30)
         ->and($result[3]->symbol)->toBe('Cl')
-        ->and($result[3]->coefficient)->toBe(1)
+        ->and($result[3]->coefficient)->toBe(7)
         ->and($result[3]->charge)->toBe(0)
         ->and($result[3]->atom)->toBe(3)
         ->and($result[3]->bracketValue)->toBe(1);

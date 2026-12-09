@@ -21,15 +21,15 @@ class Parser
         $parsedTokens = collect();
 
         $currentElement = null;
-        $currentCoefficient = null;
+        $coefficient = 1;
 
         $bracketedElements = new SplStack();
         $openBrackets = 0;
 
-        $tokens->each(function (string $value, int $key) use ($tokens, $parsedTokens, &$currentCoefficient, &$currentElement, &$bracketedElements, &$openBrackets) {
+        $tokens->each(function (string $value, int $key) use ($tokens, $parsedTokens, &$coefficient, &$currentElement, &$bracketedElements, &$openBrackets) {
 
             if($key === 0 && is_numeric($value)) {
-                $currentCoefficient = $value;
+                $coefficient = $value;
                 return;
             }
 
@@ -46,17 +46,12 @@ class Parser
             if($value === ')')
             {
                 $openBrackets -= 1;
-                $bracketedElements->rewind();
-                while($bracketedElements->valid()) {
-                    if($bracketedElements->current()->status === 'open')
+                foreach ($bracketedElements as $bracketedElement) {
+                    if($bracketedElement->status === 'open')
                     {
-                        $bracketedElements->current()->status = 'closed';
+                        $bracketedElement->status = 'closed';
                         break;
                     }
-                    $bracketedElements->next();
-                }
-                if ($openBrackets === 0) {
-                    $currentCoefficient = null;
                 }
                 return;
             }
@@ -66,14 +61,11 @@ class Parser
 
                 if ($bracketedElements->count() > 0 && $tokens[$key - 1] === ')') {
 
-                    $bracketedElements->rewind();
-                    while($bracketedElements->valid()) {
-                        if($bracketedElements->current()->status == 'closed')
+                    foreach ($bracketedElements as $bracketedElement) {
+                        if($bracketedElement->status === 'closed')
                         {
-                            $bracketedElements->current()->elements
-                                ->each(fn(Element $element) => $element->bracketValue *= $numberValue);
+                            $bracketedElement->elements->each(fn(Element $element) => $element->bracketValue *= $numberValue);
                         }
-                        $bracketedElements->next();
                     }
 
                     $allBracketsClosed = true;
@@ -109,25 +101,9 @@ class Parser
             }
 
             $currentElement = new Element($value);
-            $currentElement->coefficient = $currentCoefficient ?? 1;
+            $currentElement->coefficient = $coefficient;
 
-            // Only push when the $value is equal to the $currentElement->symbol ( maybe )
             $parsedTokens->push($currentElement);
-
-            if ($openBrackets === 0) {
-                $currentCoefficient = null;
-            }
-
-            /*
-             * $currentElement = new Element($value);
-            $currentElement->coefficient = !isNull($currentCoefficient) && $openBrackets !== 0 ? $currentCoefficient : 1;
-
-            // Only push when the $value is equal to the $currentElement->symbol ( maybe )
-            $parsedTokens->push($currentElement);
-            if ($openBrackets === 0) {
-                $currentCoefficient = null;
-            }
-*/
 
             if ($openBrackets > 0)
             {
@@ -137,20 +113,4 @@ class Parser
 
         return $parsedTokens;
     }
-
-    /**
-     *  Idea:
-     * This parser class only creates Elements which have the properties of : coefficent, symbol, atoms and charges
-     * No thinking, just doing :)
-     *
-     * Then the next one groups them into ?formulas? that can classify it as **iconic**, normy, or the other ones
-     *          Substance
-     *              |
-     *       ________________________________
-     *      |                               |
-     * Polyatomic                        Element
-     *
-     * SCN ->
-     */
-
 }
