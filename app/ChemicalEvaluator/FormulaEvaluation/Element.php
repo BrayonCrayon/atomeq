@@ -10,9 +10,6 @@ class Element
     public int $charge = 0;
     public int $bracketValue = 1;
 
-    /**
-     * Create a new class instance.
-     */
     public function __construct(public string $symbol)
     {}
 }
