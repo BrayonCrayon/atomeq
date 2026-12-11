@@ -1,6 +1,6 @@
 <?php
 
-namespace App\ChemicalEvaluator;
+namespace App\ChemicalEvaluator\LewisStructure;
 
 use Illuminate\Contracts\Support\Arrayable;
 

@@ -7,12 +7,16 @@ use App\Models\Discoverer;
 use App\Models\Element;
 use App\Models\ElementDiscovery;
 use App\Models\ElementState;
+use App\Models\MonatomicCation;
+use App\Models\PolyatomicIon;
 use App\Models\Type;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 
 beforeEach(function () {
     if (Discoverer::count() > 0) {
+        MonatomicCation::query()->delete();
+        PolyatomicIon::query()->delete();
         ElementDiscovery::query()->delete();
         Discoverer::query()->delete();
         Element::query()->delete();

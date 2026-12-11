@@ -1,14 +1,16 @@
 <?php
 
-namespace App\ChemicalEvaluator;
+namespace App\ChemicalEvaluator\Operands;
 
-use App\ChemicalEvaluator\General\Operand;
+use App\ChemicalEvaluator\FormulaEvaluation\Substance;
+use App\ChemicalEvaluator\Helpers\ChemicalHelpers;
+use App\ChemicalEvaluator\LewisStructure\BondedElement;
+use App\ChemicalEvaluator\LewisStructure\LewisService;
 use App\Exceptions\NotImplementedException;
 use App\Models\Element;
 use App\Models\MonatomicCation;
 use App\Models\PolyatomicIon;
 use DeepCopy\DeepCopy;
-use http\Exception;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Str;
 use InvalidArgumentException;

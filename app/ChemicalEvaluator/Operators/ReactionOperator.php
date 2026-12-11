@@ -1,11 +1,9 @@
 <?php
 
-namespace App\ChemicalEvaluator;
+namespace App\ChemicalEvaluator\Operators;
 
 use App\ChemicalEvaluator\Enums\Reactions;
-use App\ChemicalEvaluator\General\Operand;
-use App\ChemicalEvaluator\General\UnaryOperator;
-use App\Models\Element;
+use App\ChemicalEvaluator\Operands\Operand;
 
 class ReactionOperator extends UnaryOperator
 {

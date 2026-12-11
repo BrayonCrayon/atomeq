@@ -2,9 +2,9 @@
 
 namespace App\ChemicalEvaluator;
 
-use App\ChemicalEvaluator\General\BinaryOperator;
-use App\ChemicalEvaluator\General\Operand;
-use App\ChemicalEvaluator\General\UnaryOperator;
+use App\ChemicalEvaluator\Operands\Operand;
+use App\ChemicalEvaluator\Operators\BinaryOperator;
+use App\ChemicalEvaluator\Operators\UnaryOperator;
 use SplStack;
 
 class Evaluator

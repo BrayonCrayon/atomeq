@@ -1,9 +1,11 @@
 <?php
 
-namespace App\ChemicalEvaluator;
+namespace App\ChemicalEvaluator\Operators;
 
-use App\ChemicalEvaluator\General\BinaryOperator;
-use App\ChemicalEvaluator\General\Operand;
+use App\ChemicalEvaluator\FormulaEvaluation\Substance;
+use App\ChemicalEvaluator\Helpers\ChemicalHelpers;
+use App\ChemicalEvaluator\Operands\Operand;
+use App\ChemicalEvaluator\Operands\Reactant;
 use App\Models\Element;
 use Illuminate\Support\Collection;
 

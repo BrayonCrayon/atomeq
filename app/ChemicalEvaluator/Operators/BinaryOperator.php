@@ -1,6 +1,8 @@
 <?php
 
-namespace App\ChemicalEvaluator\General;
+namespace App\ChemicalEvaluator\Operators;
+
+use App\ChemicalEvaluator\Operands\Operand;
 
 abstract class BinaryOperator extends Operator
 {
