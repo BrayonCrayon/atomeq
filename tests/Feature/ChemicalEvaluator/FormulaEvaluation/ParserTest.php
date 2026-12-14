@@ -81,6 +81,18 @@ test('will parse a single element with a +2 charge', function () {
         ->and($result->first()->atom)->toBe(1);
 });
 
+test('will parse a single element with a + charge', function () {
+    $tokens = Lexer::tokenize("O<sup>+</sup>");
+
+    $result = Parser::from($tokens);
+
+    expect($result->count())->toBe(1)
+        ->and($result->first()->symbol)->toBe('O')
+        ->and($result->first()->coefficient)->toBe(1)
+        ->and($result->first()->charge)->toBe(1)
+        ->and($result->first()->atom)->toBe(1);
+});
+
 test('will parse multiple elements with a coefficient, multiple atoms and a +2 charge', function () {
     $tokens = Lexer::tokenize("2OH<sub>3</sub>P<sub>4</sub><sup>+2</sup>");
 

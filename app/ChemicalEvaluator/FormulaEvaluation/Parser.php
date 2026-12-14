@@ -131,7 +131,7 @@ class Parser
             return $next($token);
         }
 
-        $numberValue = Str::replace(['<sup>', '</sup>'], '', $token->value);
+        $numberValue = Str::replace(['<sup>', '</sup>', '+'], '', $token->value);
 
         $numberValue = $numberValue === '-' ? -1 : $numberValue;
         $numberValue = $numberValue === '' ? 1 : $numberValue;
