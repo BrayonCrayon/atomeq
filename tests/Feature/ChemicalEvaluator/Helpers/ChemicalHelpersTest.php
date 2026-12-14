@@ -1,7 +1,10 @@
 <?php
 
+use App\ChemicalEvaluator\FormulaEvaluation\PolyatomicIonForm;
 use App\ChemicalEvaluator\Helpers\ChemicalHelpers;
 use App\Models\Element;
+use App\Models\PolyatomicIon;
+use Illuminate\Support\Str;
 
 uses(ChemicalHelpers::class);
 
@@ -54,3 +57,17 @@ describe('calculateAtom', function () {
         expect($result)->toBe(2);
     });
 });
+
+describe('polyatomic ion lookup table', function () {
+    test('will build polyatomic lookup table', function () {
+        $lookupTable = PolyatomicIon::query()->get()
+                            ->mapWithKeys(function (PolyatomicIon $ion) {
+                                $ionStringForm = Str::replaceMatches('/(?<=[A-Za-z)])(\d+)/', '<sub>$1</sub>', $ion->symbol) . "<sup>$ion->charge</sup>";
+
+                                return [$ionStringForm => PolyatomicIonForm::class];
+                            });
+
+        expect($this->polyatomicIonLookupTable())->toEqual($lookupTable);
+    });
+});
+

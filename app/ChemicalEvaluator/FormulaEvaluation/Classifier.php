@@ -17,7 +17,7 @@ class Classifier
 
         return (object)[
             'kind' => FormulaKind::ELEMENT,
-            'forms' => $elements->toArray()
+            'forms' => $elements
         ];
     }
 }

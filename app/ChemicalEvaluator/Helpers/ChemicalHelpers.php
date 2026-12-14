@@ -3,10 +3,13 @@
 
 namespace App\ChemicalEvaluator\Helpers;
 
+use App\ChemicalEvaluator\FormulaEvaluation\PolyatomicIonForm;
 use App\Models\Element;
+use App\Models\PolyatomicIon;
 use App\Models\Valency;
 use Cache;
 use Illuminate\Support\Collection;
+use Illuminate\Support\Str;
 
 
 trait ChemicalHelpers {
@@ -185,5 +188,14 @@ trait ChemicalHelpers {
         }
 
         return $elements[$element]->electronegativity;
+    }
+
+    public function polyatomicIonLookupTable(): Collection
+    {
+        return Cache::remember('electronegative-lookup', 3600, function () {
+            return PolyatomicIon::query()->get()->mapWithKeys(function ($ion) {
+                return [Str::replaceMatches('/(?<=[A-Za-z)])(\d+)/', '<sub>$1</sub>', $ion->symbol) . "<sup>$ion->charge</sup>" => PolyatomicIonForm::class];
+            });
+        });
     }
 }
