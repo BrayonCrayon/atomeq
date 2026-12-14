@@ -15,6 +15,15 @@ use Illuminate\Support\Collection;
 use Illuminate\Support\Str;
 use InvalidArgumentException;
 
+/**
+ * Reactant will contain a Formula
+ *
+ * Kind = Ionic with polyatomic anion
+ * elements = Getter to grab all ClassifiedForm elements inside
+ * collection<ClassifiedForm> = Monatomic Cation (NA), Polyatomic IOn (N, O)
+ *
+ */
+
 class Reactant extends Operand
 {
     use ChemicalHelpers;
