@@ -46,7 +46,7 @@ describe('Classifier', function () {
         $h->charge = 1;
         $polyatomicIon = new PolyatomicIonForm(collect([$n, $h]));
 
-        expect($classifiedFormula->kind)->toEqual(FormulaKind::ELEMENT)
+        expect($classifiedFormula->kind)->toEqual(FormulaKind::POLYATOMIC_ION)
             ->and($classifiedFormula->forms)->toEqual(collect($polyatomicIon));
     });
 
